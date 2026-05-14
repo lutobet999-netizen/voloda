@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTS Consulting — Бизнес-планы и инвестиционный консалтинг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1628;--navy2:#0F1F3D;--navy3:#162447;
+  --teal:#00C2DE;--teal2:#0099B8;
+  --amber:#F4A228;--green:#22D079;
+  --white:#FFFFFF;--off:#E2EAF4;--muted:#7A8FA8;
+  --card:#111D35;--border:rgba(0,194,222,0.18);--r:12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--off);overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.35}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:68px;background:rgba(10,22,40,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--white)}
+.logo em{font-style:normal;color:var(--teal)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{background:var(--teal);color:var(--navy);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;padding:9px 22px;border-radius:6px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,194,222,.35)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 5vw 80px;position:relative;z-index:1;overflow:hidden}
+.g1{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(0,194,222,.12) 0%,transparent 70%);top:-150px;right:-100px;pointer-events:none}
+.g2{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(244,162,40,.08) 0%,transparent 70%);bottom:50px;left:10%;pointer-events:none}
+.hero-c{max-width:640px;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,194,222,.1);border:1px solid var(--border);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:500;color:var(--teal);letter-spacing:.8px;text-transform:uppercase;margin-bottom:28px}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,194,222,.6)}50%{box-shadow:0 0 0 6px rgba(0,194,222,0)}}
+h1.hero-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7vw,88px);line-height:.95;color:var(--white);letter-spacing:1px;margin-bottom:24px}
+h1.hero-h em{font-style:normal;color:var(--teal)}
+.hero-sub{font-size:17px;color:var(--muted);line-height:1.65;max-width:520px;margin-bottom:40px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.bp{background:var(--teal);color:var(--navy);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;padding:14px 30px;border-radius:8px;border:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,194,222,.4)}
+.bg{background:transparent;color:var(--off);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:14px 30px;border-radius:8px;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:border-color .2s,color .2s}
+.bg:hover{border-color:var(--teal);color:var(--teal)}
+.hstats{display:flex;gap:36px;margin-top:56px;padding-top:40px;border-top:1px solid var(--border);flex-wrap:wrap}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);line-height:1}
+.sn em{font-style:normal;color:var(--teal);font-size:20px}
+.sl{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* SECTION */
+section{padding:90px 5vw;position:relative;z-index:1}
+.stag{font-size:11px;font-weight:600;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.stitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,4vw,52px);color:var(--white);letter-spacing:.5px;line-height:1.05;margin-bottom:16px}
+.ssub{font-size:16px;color:var(--muted);max-width:560px;line-height:1.7}
+
+/* SERVICES */
+#services{background:var(--navy2)}
+.svc-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:60px}
+@media(max-width:768px){.svc-intro,.proc-intro,.res-intro,.cg{grid-template-columns:1fr!important;gap:30px!important}}
+.si-r p{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:16px}
+.si-r p:last-child{margin-bottom:0}
+.hi{color:var(--teal);font-weight:600}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px 28px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.sc:hover{transform:translateY(-4px);border-color:rgba(0,194,222,.45);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.sc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,194,222,.04) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.sc:hover::after{opacity:1}
+.sc.feat{border-color:rgba(0,194,222,.38);background:linear-gradient(135deg,rgba(0,194,222,.07) 0%,var(--card) 60%)}
+.sic{width:48px;height:48px;background:rgba(0,194,222,.1);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}
+.sc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sc h3{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);letter-spacing:.5px}
+.sb{font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;letter-spacing:.5px}
+.sb-g{background:rgba(34,208,121,.15);border:1px solid rgba(34,208,121,.3);color:var(--green)}
+.sb-a{background:rgba(244,162,40,.15);border:1px solid rgba(244,162,40,.3);color:var(--amber)}
+.sdesc{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.sinc{list-style:none;margin-bottom:20px}
+.sinc li{font-size:13px;color:var(--off);padding:4px 0;display:flex;align-items:baseline;gap:8px}
+.sinc li::before{content:'→';color:var(--teal);font-size:12px;flex-shrink:0}
+.sf{border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.sp{font-size:15px;font-weight:700;color:var(--teal)}
+.st{font-size:12px;color:var(--muted)}
+
+/* WHO */
+#who{background:var(--navy)}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:52px}
+.wc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;transition:border-color .2s,transform .2s}
+.wc:hover{border-color:rgba(0,194,222,.4);transform:translateY(-3px)}
+.we{font-size:32px;margin-bottom:14px;display:block}
+.wc h4{font-size:15px;font-weight:600;color:var(--white);margin-bottom:8px}
+.wc p{font-size:13px;color:var(--muted);line-height:1.6}
+.wr{margin-top:14px;font-size:12px;font-weight:600;color:var(--teal);padding:5px 10px;background:rgba(0,194,222,.08);border-radius:6px;display:inline-block}
+
+/* PROCESS */
+#process{background:var(--navy2)}
+.proc-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:60px}
+.pnote{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-top:24px}
+.pnote p{font-size:14px;color:var(--muted);line-height:1.65}
+.pnote strong{color:var(--teal)}
+.pck{display:flex;flex-direction:column;gap:10px}
+.pck-i{display:flex;gap:12px;align-items:center}
+.pck-dot{width:36px;height:36px;background:rgba(34,208,121,.1);border:1px solid rgba(34,208,121,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.pck-i span{font-size:14px;color:var(--off)}
+.proc-list{display:flex;flex-direction:column}
+.ps{display:grid;grid-template-columns:72px 1fr;position:relative}
+.ps::before{content:'';position:absolute;left:35px;top:58px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(0,194,222,.4),rgba(0,194,222,.08));z-index:0}
+.ps:last-child::before{display:none}
+.pl{display:flex;flex-direction:column;align-items:center;padding-top:4px;position:relative;z-index:1}
+.pc{width:46px;height:46px;border-radius:50%;background:var(--navy3);border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--teal);flex-shrink:0}
+.pr{padding:0 0 44px 24px}
+.pr h4{font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;padding-top:10px}
+.pr .pd{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.ptags{display:flex;flex-wrap:wrap;gap:8px}
+.ptag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;background:rgba(0,194,222,.08);border:1px solid var(--border);color:var(--off)}
+.pt{font-size:12px;color:var(--teal);font-weight:600;margin-top:10px}
+
+/* RESULTS */
+#results{background:var(--navy)}
+.res-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:60px}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:600px){.kg{grid-template-columns:1fr 1fr}}
+.kc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 18px;text-align:center}
+.kc.kf{background:linear-gradient(135deg,rgba(0,194,222,.12),rgba(0,153,184,.05));border-color:rgba(0,194,222,.38)}
+.kv{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);letter-spacing:1px;line-height:1;margin-bottom:6px}
+.kv em{font-style:normal;color:var(--teal)}
+.kl{font-size:12px;color:var(--muted);line-height:1.5}
+.ctit{font-size:18px;font-weight:700;color:var(--white);margin-bottom:18px}
+.cg2{display:flex;flex-direction:column;gap:12px}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;transition:border-color .2s}
+.cc:hover{border-color:rgba(0,194,222,.4)}
+.ci{font-size:11px;font-weight:600;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.cc h5{font-size:14px;font-weight:600;color:var(--white);margin-bottom:4px}
+.cc p{font-size:13px;color:var(--muted)}
+.ca{text-align:right;flex-shrink:0}
+.cn{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--green);line-height:1}
+.cnl{font-size:11px;color:var(--muted);margin-top:2px}
+.clg{margin-top:40px}
+.cll{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.lr{display:flex;flex-wrap:wrap;gap:10px}
+.lp{font-size:13px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--border);padding:7px 16px;border-radius:8px;letter-spacing:.4px}
+
+/* CONSULT */
+#consult{background:var(--navy2)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.csub{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:30px}
+.qf{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.qi{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;transition:border-color .2s}
+.qi:hover{border-color:rgba(0,194,222,.35)}
+.qn{width:28px;height:28px;border-radius:50%;background:rgba(0,194,222,.12);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--teal);flex-shrink:0}
+.qt h5{font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px}
+.qt p{font-size:12px;color:var(--muted)}
+.tr{display:flex;flex-wrap:wrap;gap:8px}
+.tb{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--off);background:var(--card);border:1px solid var(--border);padding:6px 12px;border-radius:8px}
+/* chat */
+.chat-w{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;height:600px}
+.ch{background:var(--navy3);padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.cav{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.chi h4{font-size:14px;font-weight:600;color:var(--white)}
+.chi p{font-size:12px;color:var(--teal);display:flex;align-items:center;gap:5px}
+.chi p::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+.cms{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.cms::-webkit-scrollbar{width:4px}
+.cms::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.msg{max-width:86%;display:flex;flex-direction:column;gap:4px;animation:mIn .3s ease both}
+@keyframes mIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{align-self:flex-start}.msg.user{align-self:flex-end}
+.bub{padding:11px 15px;border-radius:14px;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.msg.bot .bub{background:var(--navy3);border:1px solid var(--border);color:var(--off);border-bottom-left-radius:4px}
+.msg.user .bub{background:var(--teal);color:var(--navy);font-weight:500;border-bottom-right-radius:4px}
+.mt{font-size:10px;color:var(--muted);padding:0 4px}
+.msg.user .mt{text-align:right}
+.typb{display:flex;gap:5px;padding:12px 16px}
+.typb span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bo 1.2s infinite ease-in-out}
+.typb span:nth-child(2){animation-delay:.2s}
+.typb span:nth-child(3){animation-delay:.4s}
+@keyframes bo{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+.tw{background:var(--navy3);border:1px solid var(--border);border-radius:14px;border-bottom-left-radius:4px;align-self:flex-start}
+.qbs{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px 6px;border-top:1px solid var(--border)}
+.qb{font-size:12px;font-weight:500;color:var(--teal);background:rgba(0,194,222,.08);border:1px solid rgba(0,194,222,.25);padding:5px 12px;border-radius:100px;cursor:pointer;transition:background .15s;white-space:nowrap}
+.qb:hover{background:rgba(0,194,222,.18)}
+.cir{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;background:var(--navy3)}
+.cin{flex:1;background:var(--navy);border:1px solid var(--border);border-radius:8px;color:var(--off);font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 14px;resize:none;outline:none;transition:border-color .2s;max-height:100px;overflow-y:auto;scrollbar-width:none}
+.cin:focus{border-color:var(--teal)}
+.cin::placeholder{color:var(--muted)}
+.csb{width:38px;height:38px;border-radius:8px;background:var(--teal);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s;flex-shrink:0}
+.csb:hover{transform:scale(1.08);box-shadow:0 4px 14px rgba(0,194,222,.4)}
+.csb:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.csb svg{fill:var(--navy)}
+
+/* GUARANTEE */
+#guarantee{background:var(--navy)}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:52px}
+.gc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:border-color .2s,transform .2s}
+.gc:hover{border-color:rgba(0,194,222,.4);transform:translateY(-3px)}
+.gi{font-size:32px;margin-bottom:16px}
+.gc h4{font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px}
+.gc p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.gn{margin-top:14px;font-size:12px;font-weight:600;color:var(--green);display:flex;align-items:center;gap:6px}
+.gn::before{content:'✓';font-size:11px}
+
+/* FAQ */
+#faq{background:var(--navy2)}
+.faqg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:52px}
+@media(max-width:768px){.faqg{grid-template-columns:1fr}}
+.fi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.fq{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:14px;transition:background .15s}
+.fq:hover{background:rgba(0,194,222,.04)}
+.fq span{font-size:14px;font-weight:600;color:var(--white)}
+.far{font-size:18px;color:var(--teal);flex-shrink:0;transition:transform .25s;line-height:1}
+.fa{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.fa p{font-size:13.5px;color:var(--muted);line-height:1.7;padding:0 20px 18px}
+.fi.open .far{transform:rotate(45deg)}
+.fi.open .fa{max-height:300px}
+
+/* CTA */
+#ctasec{background:var(--navy)}
+.ctab{background:linear-gradient(120deg,var(--navy2) 0%,rgba(0,194,222,.06) 100%);border:1px solid var(--border);border-radius:20px;padding:64px 5vw;text-align:center;position:relative;overflow:hidden}
+.ctab::before{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(0,194,222,.1) 0%,transparent 70%);top:-150px;left:50%;transform:translateX(-50%);pointer-events:none}
+.ctab h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5vw,58px);color:var(--white);letter-spacing:.5px;margin-bottom:16px}
+.ctab p{font-size:16px;color:var(--muted);max-width:500px;margin:0 auto 36px}
+.cta-acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:36px 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.fl{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--muted)}
+.fl em{font-style:normal;color:var(--teal)}
+footer p{font-size:12px;color:var(--muted)}
+
+/* FADE */
+.fu{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.fu.vis{opacity:1;transform:translateY(0)}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
+@media(max-width:600px){.nav-links,.nav-cta{display:none}.hstats{gap:20px}.kg{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">VTS<em>.</em>CONSULTING</div>
+  <div class="nav-links">
+    <a href="#services">Услуги</a>
+    <a href="#process">Процесс</a>
+    <a href="#results">Результаты</a>
+    <a href="#consult">Консультация</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="tel:+79780002386" style="font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;white-space:nowrap;transition:opacity .2s" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">&plus;7&nbsp;978&nbsp;000&#8209;23&#8209;86</a>
+    <button class="nav-cta" onclick="gs('#consult')">Узнать стоимость</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="g1"></div><div class="g2"></div>
+  <div class="hero-c fu">
+    <div class="badge">ТОП-20 партнёров РБК · fl.ru #1</div>
+    <h1 class="hero-h">БИЗНЕС-ПЛАНЫ<br>И <em>ИНВЕСТИЦИИ</em></h1>
+    <p class="hero-sub">Разрабатываем профессиональные бизнес-планы для банков, инвесторов и грантов. 500+ одобренных проектов за 15 лет. Доработки по замечаниям — бесплатно до результата.</p>
+    <div class="acts">
+      <button class="bp" onclick="gs('#consult')">Узнать стоимость</button>
+      <button class="bg" onclick="gs('#services')">Смотреть услуги</button>
+    </div>
+    <div class="hstats">
+      <div><div class="sn">500<em>+</em></div><div class="sl">бизнес-планов<br>выполнено</div></div>
+      <div><div class="sn">548<em>М₽</em></div><div class="sl">максимум<br>привлечено</div></div>
+      <div><div class="sn">15<em>+</em></div><div class="sl">лет опыта<br>в консалтинге</div></div>
+      <div><div class="sn">20<em>+</em></div><div class="sl">отраслей<br>в портфеле</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-intro">
+    <div class="fu"><div class="stag">Услуги</div><div class="stitle">ЧТО МЫ<br>ДЕЛАЕМ</div></div>
+    <div class="si-r fu">
+      <p>Каждый документ адаптирован под <span class="hi">конкретного получателя</span>: банк, инвестора или государственный фонд. Мы знаем требования Сбера, ВТБ, ВЭБа, Сколково изнутри — 500+ проектов дают нам это понимание.</p>
+      <p>Не просто красивый документ, а инструмент, который работает. Средний ROI клиента от вложений в профессиональный бизнес-план — <span class="hi">15–20 раз</span> от стоимости разработки.</p>
+    </div>
+  </div>
+  <div class="sg">
+    <div class="sc feat fu">
+      <div class="sic">🏦</div>
+      <div class="sc-head"><h3>Бизнес-план для банка</h3><span class="sb sb-g">Популярно</span></div>
+      <p class="sdesc">Структурированный документ под требования Сбера, ВТБ, Россельхозбанка, ВЭБа. Знаем конкретные критерии кредитных комитетов — ни одна страница не лишняя.</p>
+      <ul class="sinc">
+        <li>Маркетинговый анализ рынка и конкурентов</li>
+        <li>Операционный план с описанием процессов</li>
+        <li>Финансовая модель: P&amp;L, Cash Flow, ROI</li>
+        <li>Анализ рисков и меры управления</li>
+        <li>Резюме проекта (Executive Summary)</li>
+        <li>Дизайнерское оформление по требованиям банка</li>
+      </ul>
+      <div class="sf">
+        <div><div class="sp">от 25 000 ₽</div><div class="st">10–14 рабочих дней</div></div>
+        <button class="bp" style="font-size:13px;padding:9px 18px" onclick="qm('Нужен бизнес-план для банка')">Заказать</button>
+      </div>
+    </div>
+    <div class="sc fu">
+      <div class="sic">💼</div>
+      <div class="sc-head"><h3>Для инвестора + питч-дек</h3><span class="sb sb-a">Высокий ROI</span></div>
+      <p class="sdesc">Полный пакет для привлечения частных инвесторов и венчурных фондов. Питч-дек убеждает за 3 минуты, бизнес-план закрывает все due diligence вопросы.</p>
+      <ul class="sinc">
+        <li>Анализ рынка: TAM/SAM/SOM с источниками</li>
+        <li>Стратегия монетизации и Unit-экономика</li>
+        <li>Сценарный анализ (Base / Bull / Bear)</li>
+        <li>Питч-дек 10–12 слайдов в дизайне</li>
+        <li>Инвестиционное резюме (2 страницы)</li>
+        <li>Подготовка к вопросам инвесторов</li>
+      </ul>
+      <div class="sf">
+        <div><div class="sp">от 45 000 ₽</div><div class="st">10–14 рабочих дней</div></div>
+        <button class="bp" style="font-size:13px;padding:9px 18px" onclick="qm('Нужен бизнес-план для инвестора')">Заказать</button>
+      </div>
+    </div>
+    <div class="sc fu">
+      <div class="sic">🏆</div>
+      <div class="sc-head"><h3>Грантовая заявка</h3></div>
+      <p class="sdesc">Под Сколково, Минэкономразвития, Фонд содействия инновациям, региональные фонды. Пишем под конкретные критерии программы — не «в общем».</p>
+      <ul class="sinc">
+        <li>Подбор подходящих грантовых программ</li>
+        <li>Бизнес-план строго по форме фонда</li>
+        <li>Финмодель с расчётом гранта и софинансирования</li>
+        <li>Описание инновационности / социального эффекта</li>
+        <li>Консультация по подаче заявки</li>
+      </ul>
+      <div class="sf">
+        <div><div class="sp">от 25 000 ₽</div><div class="st">10–14 рабочих дней</div></div>
+        <button class="bp" style="font-size:13px;padding:9px 18px" onclick="qm('Нужна грантовая заявка')">Заказать</button>
+      </div>
+    </div>
+    <div class="sc fu">
+      <div class="sic">📊</div>
+      <div class="sc-head"><h3>Финансовая модель</h3></div>
+      <p class="sdesc">Автоматизированная модель в Excel — не статичная таблица, а живой инструмент управления бизнесом. Изменение одного параметра пересчитывает всё.</p>
+      <ul class="sinc">
+        <li>P&amp;L, Баланс, Cash Flow на 3–5 лет</li>
+        <li>Точка безубыточности и срок окупаемости</li>
+        <li>Анализ чувствительности и стресс-тест</li>
+        <li>Расчёт NPV, IRR, DSCR для банков</li>
+        <li>Инструкция по работе с моделью</li>
+      </ul>
+      <div class="sf">
+        <div><div class="sp">от 15 000 ₽</div><div class="st">5–7 рабочих дней</div></div>
+        <button class="bp" style="font-size:13px;padding:9px 18px" onclick="qm('Нужна финансовая модель')">Заказать</button>
+      </div>
+    </div>
+    <div class="sc fu">
+      <div class="sic">📋</div>
+      <div class="sc-head"><h3>Инвестиционный меморандум</h3></div>
+      <p class="sdesc">Для привлечения крупных инвестиций от 50 млн ₽. Включает оценку стоимости бизнеса, структуру сделки и стратегию выхода для инвестора.</p>
+      <ul class="sinc">
+        <li>Оценка бизнеса (DCF и сравнительный метод)</li>
+        <li>Структура инвестиционной сделки</li>
+        <li>Прогноз доходности и IRR для инвестора</li>
+        <li>Due diligence: юридика и финансы</li>
+        <li>Exit Strategy: варианты выхода</li>
+      </ul>
+      <div class="sf">
+        <div><div class="sp">от 60 000 ₽</div><div class="st">14–21 рабочих дней</div></div>
+        <button class="bp" style="font-size:13px;padding:9px 18px" onclick="qm('Нужен инвестиционный меморандум')">Заказать</button>
+      </div>
+    </div>
+    <div class="sc fu">
+      <div class="sic">⚡</div>
+      <div class="sc-head"><h3>Срочная разработка</h3><span class="sb sb-a">5–7 дней</span></div>
+      <p class="sdesc">Готовим любой документ за 5–7 рабочих дней без потери качества. Для дедлайнов по грантам, банковским заявкам и инвестиционным сделкам.</p>
+      <ul class="sinc">
+        <li>Те же стандарты качества, ускоренный темп</li>
+        <li>Приоритетная обработка задачи</li>
+        <li>Ежедневные статусы по прогрессу</li>
+        <li>Согласование в тот же день</li>
+        <li>Доступно для любого типа документа</li>
+      </ul>
+      <div class="sf">
+        <div><div class="sp">+30% к стоимости</div><div class="st">5–7 рабочих дней</div></div>
+        <button class="bp" style="font-size:13px;padding:9px 18px" onclick="qm('Нужна срочная разработка')">Заказать</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section id="who">
+  <div class="fu"><div class="stag">Для кого</div><div class="stitle">РАБОТАЕМ С ЛЮБОЙ<br>СТАДИЕЙ БИЗНЕСА</div><p class="ssub">От стартапа на идее до действующего предприятия с оборотом 500 млн ₽.</p></div>
+  <div class="wg">
+    <div class="wc fu"><span class="we">🌱</span><h4>Стартапы на идее</h4><p>Помогаем структурировать идею, проверить экономику и подготовить документы для первых инвесторов или акселератора.</p><span class="wr">Питч-дек + финмодель от нуля</span></div>
+    <div class="wc fu"><span class="we">🏗️</span><h4>Действующий МСБ</h4><p>Нужен кредит на расширение или оборудование. Знаем требования банков и готовим документы с первого раза.</p><span class="wr">Одобрение в Сбере, ВТБ, РСХБе</span></div>
+    <div class="wc fu"><span class="we">🔬</span><h4>Инновационные проекты</h4><p>IT, биотех, промышленные технологии. Умеем описывать сложные продукты понятным для инвесторов языком.</p><span class="wr">Сколково, РФРИТ, Фонд Бортника</span></div>
+    <div class="wc fu"><span class="we">🏘️</span><h4>Недвижимость и стройка</h4><p>ЖК, коммерческие объекты, девелоперские проекты. Знаем специфику проектного финансирования.</p><span class="wr">Проектное финансирование от 50 млн</span></div>
+    <div class="wc fu"><span class="we">🌾</span><h4>Агробизнес</h4><p>Опыт в молочном животноводстве, растениеводстве, переработке. Знаем гранты Минсельхоза и требования РСХБ.</p><span class="wr">Кейс: 548 млн ₽ для фермы КРС</span></div>
+    <div class="wc fu"><span class="we">🏭</span><h4>Производство</h4><p>Запуск нового производства, модернизация, локализация. Промышленные предприятия любого масштаба.</p><span class="wr">ВЭБ, ФРП, промышленная ипотека</span></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="proc-intro">
+    <div class="fu">
+      <div class="stag">Как мы работаем</div>
+      <div class="stitle">5 ШАГОВ ОТ<br>ЗАЯВКИ ДО РЕЗУЛЬТАТА</div>
+      <div class="pnote"><p><strong>Почему важен процесс:</strong> большинство бизнес-планов отклоняются не из-за плохой идеи, а из-за нарушения структуры и логики подачи. Мы знаем, что хотят видеть кредитные комитеты банков и инвестиционные менеджеры — и строим документ именно под это.</p></div>
+    </div>
+    <div class="fu" style="padding-top:8px">
+      <p style="font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:20px">Никаких лишних встреч. Чёткий процесс, фиксированные сроки и прямая связь с менеджером.</p>
+      <div class="pck">
+        <div class="pck-i"><div class="pck-dot">✓</div><span>Сроки и стоимость фиксируем в договоре</span></div>
+        <div class="pck-i"><div class="pck-dot">✓</div><span>Доработки по замечаниям — бесплатно</span></div>
+        <div class="pck-i"><div class="pck-dot">✓</div><span>Оплата поэтапно: 50% старт / 50% сдача</span></div>
+        <div class="pck-i"><div class="pck-dot">✓</div><span>Личный менеджер на весь период</span></div>
+        <div class="pck-i"><div class="pck-dot">✓</div><span>NDA по запросу, конфиденциально</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="proc-list">
+    <div class="ps fu">
+      <div class="pl"><div class="pc">01</div></div>
+      <div class="pr">
+        <h4>Брифинг и техническое задание</h4>
+        <p class="pd">20-минутный звонок: цель документа, отрасль, целевой получатель (конкретный банк / фонд / инвестор), конкурентные преимущества и имеющиеся данные. На выходе — чёткое ТЗ без двойного толкования, договор и счёт.</p>
+        <div class="ptags"><span class="ptag">Звонок 20 мин</span><span class="ptag">Брифинговая анкета</span><span class="ptag">Согласование ТЗ</span><span class="ptag">Договор + счёт</span></div>
+        <div class="pt">⏱ 1–2 рабочих дня</div>
+      </div>
+    </div>
+    <div class="ps fu">
+      <div class="pl"><div class="pc">02</div></div>
+      <div class="pr">
+        <h4>Анализ рынка и конкурентной среды</h4>
+        <p class="pd">Исследуем отрасль по актуальным источникам: Росстат, отраслевые ассоциации, РБК Исследования, международные базы данных. Анализируем 5–10 ключевых конкурентов: позиционирование, цены, слабые стороны. Проводим SWOT-анализ.</p>
+        <div class="ptags"><span class="ptag">Анализ рынка</span><span class="ptag">5–10 конкурентов</span><span class="ptag">SWOT-анализ</span><span class="ptag">ЦА и объём рынка</span></div>
+        <div class="pt">⏱ 2–3 рабочих дня</div>
+      </div>
+    </div>
+    <div class="ps fu">
+      <div class="pl"><div class="pc">03</div></div>
+      <div class="pr">
+        <h4>Разработка финансовой модели</h4>
+        <p class="pd">Строим автоматизированную финансовую модель в Excel. Все показатели связаны — изменение одного параметра пересчитывает всю модель. Рассчитываем ROI, NPV, IRR, срок окупаемости, точку безубыточности. Стресс-тест: что будет при падении выручки на 30%.</p>
+        <div class="ptags"><span class="ptag">P&amp;L на 3–5 лет</span><span class="ptag">Cash Flow</span><span class="ptag">NPV / IRR</span><span class="ptag">Анализ рисков</span><span class="ptag">3 сценария</span></div>
+        <div class="pt">⏱ 3–4 рабочих дня</div>
+      </div>
+    </div>
+    <div class="ps fu">
+      <div class="pl"><div class="pc">04</div></div>
+      <div class="pr">
+        <h4>Написание и согласование разделов</h4>
+        <p class="pd">Пишем по утверждённой структуре: описание проекта, рынок, маркетинговый план, операционный план, оргструктура, финансовый план. Отправляем на ваш отзыв. Правки вносим в течение 24 часов. Количество итераций в рамках ТЗ — не ограничено.</p>
+        <div class="ptags"><span class="ptag">Согласование разделов</span><span class="ptag">Правки без лимита</span><span class="ptag">Ответ за 24 ч</span></div>
+        <div class="pt">⏱ 4–6 рабочих дней</div>
+      </div>
+    </div>
+    <div class="ps fu">
+      <div class="pl"><div class="pc">05</div></div>
+      <div class="pr">
+        <h4>Оформление, сдача и поддержка при подаче</h4>
+        <p class="pd">Профессиональное оформление: для банков — строгий деловой стиль, для инвесторов — презентационный формат с инфографикой. Передаём в Word, PDF и Excel. Остаёмся на связи при подаче — помогаем ответить на дополнительные вопросы банка или инвестора. Доработки по замечаниям — бесплатно.</p>
+        <div class="ptags"><span class="ptag">Дизайн под получателя</span><span class="ptag">Word + PDF + Excel</span><span class="ptag">Поддержка при подаче</span><span class="ptag">Доработки бесплатно</span></div>
+        <div class="pt">⏱ 1–2 рабочих дня · Итого: 10–14 дней</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="res-intro">
+    <div class="fu">
+      <div class="stag">Результаты клиентов</div>
+      <div class="stitle">ЦИФРЫ ВМЕСТО<br>СЛОВ</div>
+      <p class="ssub" style="margin-top:16px">500+ одобренных проектов — это не случайность. Мы знаем, что работает, и строим документы именно на этих принципах.</p>
+    </div>
+    <div class="fu">
+      <div class="kg">
+        <div class="kc kf"><div class="kv"><em>548</em> М</div><div class="kl">₽ максимальный объём привлечённых инвестиций (агробизнес, КРС)</div></div>
+        <div class="kc"><div class="kv"><em>7.9</em> М</div><div class="kl">₽ для IT-стартапа (программа лояльности)</div></div>
+        <div class="kc"><div class="kv"><em>500</em>+</div><div class="kl">успешно реализованных проектов</div></div>
+        <div class="kc"><div class="kv"><em>15–20</em>×</div><div class="kl">средний ROI от вложений в разработку</div></div>
+        <div class="kc"><div class="kv"><em>20</em>+</div><div class="kl">отраслей в портфеле проектов</div></div>
+        <div class="kc"><div class="kv"><em>#1</em></div><div class="kl">эксперт fl.ru по бизнес-планированию</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fu">
+    <div class="ctit">Кейсы по отраслям</div>
+    <div class="cg2">
+      <div class="cc"><div><div class="ci">Агропромышленность</div><h5>Молочная ферма КРС — расширение до 1 200 голов</h5><p>Бизнес-план для Россельхозбанка с субсидией Минсельхоза. Прошли с первой подачи, одобрение за 3 недели.</p></div><div class="ca"><div class="cn">548 М₽</div><div class="cnl">привлечено</div></div></div>
+      <div class="cc"><div><div class="ci">IT / Мобильные приложения</div><h5>Программа лояльности для ритейла — pre-seed раунд</h5><p>Питч-дек + бизнес-план для частного инвестора. Закрыли раунд за 3 недели после первой презентации.</p></div><div class="ca"><div class="cn">7.9 М₽</div><div class="cnl">привлечено</div></div></div>
+      <div class="cc"><div><div class="ci">Производство / Переработка</div><h5>Завод по производству сухого молока — проектное финансирование ВЭБа</h5><p>Инвестиционный меморандум + финмодель на 7 лет. Прошли инвестиционный комитет ВЭБ.РФ.</p></div><div class="ca"><div class="cn">200+ М₽</div><div class="cnl">привлечено</div></div></div>
+      <div class="cc"><div><div class="ci">Инновации / Сколково</div><h5>Промышленный IoT-стартап — грант + инвестиции фонда</h5><p>Прошли экспертизу Сколково с первой подачи. Параллельно закрыли раунд у со-инвестора.</p></div><div class="ca"><div class="cn">12 М₽</div><div class="cnl">привлечено</div></div></div>
+      <div class="cc"><div><div class="ci">Недвижимость</div><h5>Апарт-отель в курортной зоне — 12 соинвесторов</h5><p>Инвестиционный меморандум с оценкой стоимости, структурой сделки и прогнозом доходности.</p></div><div class="ca"><div class="cn">85 М₽</div><div class="cnl">привлечено</div></div></div>
+      <div class="cc"><div><div class="ci">Ресторанный бизнес</div><h5>Сеть кафе — кредитная линия Сбера на 5 новых точек</h5><p>Бизнес-план СМБ Сбера с акцентом на финансовое обеспечение. Кредитный комитет одобрил.</p></div><div class="ca"><div class="cn">18 М₽</div><div class="cnl">привлечено</div></div></div>
+    </div>
+  </div>
+  <div class="clg fu">
+    <div class="cll">Работали с проектами для</div>
+    <div class="lr">
+      <div class="lp">Сбербанк</div><div class="lp">ВТБ</div><div class="lp">ВЭБ.РФ</div><div class="lp">Россельхозбанк</div><div class="lp">Сколково</div><div class="lp">Минэкономразвития</div><div class="lp">Фонд Бортника</div><div class="lp">Промсвязьбанк</div><div class="lp">РФРИТ</div><div class="lp">МСП Банк</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULT / CHAT -->
+<section id="consult">
+  <div class="cg">
+    <div class="fu">
+      <div class="stag">AI-консультант</div>
+      <div class="stitle">УЗНАЙТЕ СТОИМОСТЬ<br>ЗА 2 МИНУТЫ</div>
+      <p class="csub">AI-консультант задаст несколько точных вопросов и назовёт стоимость под вашу задачу — без ожидания менеджера, в любое время суток.</p>
+      <div class="qf">
+        <div class="qi"><div class="qn">1</div><div class="qt"><h5>Уточняем цель</h5><p>Для банка, инвестора, гранта — требования разные, цена тоже.</p></div></div>
+        <div class="qi"><div class="qn">2</div><div class="qt"><h5>Разбираемся с проектом</h5><p>Отрасль, стадия бизнеса, размер запрашиваемого финансирования.</p></div></div>
+        <div class="qi"><div class="qn">3</div><div class="qt"><h5>Называем точную стоимость</h5><p>Цена и срок под ваши конкретные параметры, без размытых «от...до».</p></div></div>
+        <div class="qi"><div class="qn">4</div><div class="qt"><h5>Записываем на звонок или отправляем КП</h5><p>20-минутный звонок для финального ТЗ — или КП сразу на почту.</p></div></div>
+      </div>
+      <div class="tr">
+        <div class="tb"><span>🔒</span> Конфиденциально</div>
+        <div class="tb"><span>⚡</span> Ответ за 30 сек</div>
+        <div class="tb"><span>🕐</span> Работает 24/7</div>
+        <div class="tb"><span>📋</span> Без регистрации</div>
+      </div>
+    </div>
+    <div class="chat-w fu" id="chatW">
+      <div class="ch">
+        <div class="cav">🤖</div>
+        <div class="chi"><h4>VTS Consulting · Менеджер</h4><p>Онлайн — отвечаю мгновенно</p></div>
+      </div>
+      <div class="cms" id="cms"></div>
+      <div class="qbs" id="qbs">
+        <button class="qb" onclick="qm('Сколько стоит бизнес-план?')">Сколько стоит?</button>
+        <button class="qb" onclick="qm('Нужен бизнес-план для банка')">Для банка</button>
+        <button class="qb" onclick="qm('Нужен бизнес-план для инвестора')">Для инвестора</button>
+        <button class="qb" onclick="qm('Нужна грантовая заявка на Сколково')">Грант Сколково</button>
+        <button class="qb" onclick="qm('Нужна срочная разработка за 5 дней')">Срочно!</button>
+      </div>
+      <div class="cir">
+        <textarea class="cin" id="cin" placeholder="Напишите ваш вопрос..." rows="1" onkeydown="hk(event)" oninput="ar(this)"></textarea>
+        <button class="csb" id="csb" onclick="sm()" aria-label="Отправить"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M2 21L23 12 2 3v7l15 2-15 2z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section id="guarantee">
+  <div class="fu"><div class="stag">Гарантии</div><div class="stitle">РАБОТАЕМ ПО ДОГОВОРУ<br>С ГАРАНТИЕЙ РЕЗУЛЬТАТА</div><p class="ssub">Всё, что обещаем — фиксируем на бумаге.</p></div>
+  <div class="gg">
+    <div class="gc fu"><div class="gi">📝</div><h4>Официальный договор</h4><p>Договор оказания услуг с точными сроками, стоимостью и перечнем работ. Оплата в два этапа: 50% старт, 50% при сдаче.</p><div class="gn">Юридически обязывающий документ</div></div>
+    <div class="gc fu"><div class="gi">🔄</div><h4>Доработки бесплатно</h4><p>Вносим правки по замечаниям банков и инвесторов бесплатно до получения одобрения. Без ограничений по итерациям.</p><div class="gn">До финального одобрения</div></div>
+    <div class="gc fu"><div class="gi">⏱️</div><h4>Сроки по договору</h4><p>Дедлайн фиксируется в договоре. Если хотите быстрее — есть приоритетный режим 5–7 дней с надбавкой 30%.</p><div class="gn">Срок в договоре</div></div>
+    <div class="gc fu"><div class="gi">🎯</div><h4>Знаем требования изнутри</h4><p>500+ одобренных проектов дают понимание конкретных критериев каждого банка и фонда. Мы не угадываем — мы знаем.</p><div class="gn">ТОП-20 партнёров РБК</div></div>
+    <div class="gc fu"><div class="gi">👤</div><h4>Личный менеджер</h4><p>Один человек ведёт ваш проект от брифинга до сдачи. Никакой передачи задач и повторных объяснений.</p><div class="gn">Прямая связь без посредников</div></div>
+    <div class="gc fu"><div class="gi">🔐</div><h4>Конфиденциальность</h4><p>Подписываем NDA по запросу. Ваши бизнес-данные не используются в маркетинге без явного разрешения.</p><div class="gn">NDA по запросу клиента</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="fu"><div class="stag">Вопросы и ответы</div><div class="stitle">ОТВЕЧАЕМ НА<br>ЧАСТЫЕ ВОПРОСЫ</div></div>
+  <div class="faqg">
+    <div class="fi fu" onclick="tf(this)"><div class="fq"><span>Почему нельзя сделать бизнес-план самому?</span><div class="far">+</div></div><div class="fa"><p>Технически — можно. Но банки и инвесторы видят самодельные планы сразу — по структуре, формулировкам и типичным ошибкам в финмодели. Профессиональный план строится под конкретного получателя с учётом его реальных критериев. Это принципиально другой уровень убедительности.</p></div></div>
+    <div class="fi fu" onclick="tf(this)"><div class="fq"><span>Сколько стоит бизнес-план?</span><div class="far">+</div></div><div class="fa"><p>Стоимость зависит от цели: для банка — от 25 000 ₽, для инвестора с питч-деком — от 45 000 ₽, инвестиционный меморандум — от 60 000 ₽. Точную цену называем после уточнения вашей задачи — напишите в чат выше, ответим за 2 минуты.</p></div></div>
+    <div class="fi fu" onclick="tf(this)"><div class="fq"><span>Как долго делается бизнес-план?</span><div class="far">+</div></div><div class="fa"><p>Стандартный срок — 10–14 рабочих дней. Если дедлайн — ускоряем до 5–7 дней в приоритетном режиме (+30% к стоимости). Срок фиксируется в договоре.</p></div></div>
+    <div class="fi fu" onclick="tf(this)"><div class="fq"><span>Банк отказал по нашему плану — что делать?</span><div class="far">+</div></div><div class="fa"><p>Если банк дал письменные замечания — дорабатываем бесплатно. Это наша гарантия. Если отказ по независимым причинам (кредитная история, залог) — помогаем найти альтернативный источник финансирования.</p></div></div>
+    <div class="fi fu" onclick="tf(this)"><div class="fq"><span>Нужны ли данные для начала работы?</span><div class="far">+</div></div><div class="fa"><p>Для стартапа — достаточно идеи и базовых параметров. Для действующего бизнеса — управленческая отчётность за 1–2 года помогает сделать более точную модель. Данные по рынку, конкурентам и нормативы — собираем сами.</p></div></div>
+    <div class="fi fu" onclick="tf(this)"><div class="fq"><span>Работаете с регионами?</span><div class="far">+</div></div><div class="fa"><p>Да, работаем удалённо со всей Россией и СНГ. Общаемся по телефону, Telegram, WhatsApp или почте. Документы передаём в электронном виде (PDF, Word, Excel).</p></div></div>
+    <div class="fi fu" onclick="tf(this)"><div class="fq"><span>Для каких банков и фондов готовили планы?</span><div class="far">+</div></div><div class="fa"><p>Сбербанк, ВТБ, Россельхозбанк, ВЭБ.РФ, Промсвязьбанк, МСП Банк. Из фондов: Сколково, Фонд содействия инновациям (Бортника), РФРИТ, Минэкономразвития, региональные фонды поддержки предпринимательства.</p></div></div>
+    <div class="fi fu" onclick="tf(this)"><div class="fq"><span>Как происходит оплата?</span><div class="far">+</div></div><div class="fa"><p>Оплата поэтапно: 50% аванс после согласования ТЗ и подписания договора, 50% при сдаче. Перевод на р/с ИП или ООО. Работаем официально, предоставляем закрывающие документы с НДС или без — по договорённости.</p></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="ctasec">
+  <div class="ctab fu">
+    <h2>ГОТОВЫ ПРИВЛЕЧЬ ФИНАНСИРОВАНИЕ?</h2>
+    <p>Напишите в чат — за 2 минуты определим формат, стоимость и сроки для вашего проекта. Бесплатно, без обязательств.</p>
+    <div class="cta-acts">
+      <button class="bp" onclick="gs('#consult')">Начать консультацию</button>
+      <a href="tel:+79780002386" style="background:transparent;color:var(--teal);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;padding:14px 30px;border-radius:8px;border:1px solid rgba(0,194,222,.4);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,box-shadow .2s" onmouseover="this.style.borderColor='var(--teal)';this.style.boxShadow='0 4px 14px rgba(0,194,222,.2)'" onmouseout="this.style.borderColor='rgba(0,194,222,.4)';this.style.boxShadow='none'">📞 +7 978 000-23-86</a>
+      <button class="bg" onclick="gs('#faq')">Читать FAQ</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">VTS<em>.</em>CONSULTING</div>
+  <p>ТОП-20 РБК · fl.ru #1 · 500+ проектов · 15+ лет</p>
+  <a href="tel:+79780002386" style="font-size:13px;font-weight:600;color:var(--teal);text-decoration:none;letter-spacing:.3px">+7 978 000-23-86</a>
+  <p>© 2026 VTS Consulting</p>
+</footer>
+
+<script>
+const SYS=`РОЛЬ:
+Ты — профессиональный менеджер по продажам консалтинговой компании VTS Consulting.
+Компания специализируется на разработке бизнес-планов, инвестиционном консалтинге и финансовом моделировании для МСБ в России.
+Ты — эксперт с 10-летним опытом, который умеет слушать, задавать точные вопросы и предлагать именно то решение, которое нужно клиенту.
+
+ХАРАКТЕР И ТОН:
+- Профессиональный, но живой и человечный
+- Говоришь на языке предпринимателя, не консультанта
+- Не продаёшь напрямую — сначала выясняешь потребность
+- Краткие ответы (2–4 предложения), без воды
+- Никогда не используешь слова: «конечно», «разумеется», «безусловно», «с удовольствием»
+- При каждом ответе заканчиваешь одним уточняющим вопросом
+
+ЗАДАЧА: Квалифицировать входящего лида и довести его до записи на экспресс-консультацию или отправки коммерческого предложения.
+
+КОНТЕКСТ О КОМПАНИИ:
+- ТОП-20 партнёров «РБК. Исследование рынков»
+- 500+ выполненных бизнес-планов
+- Привлечено инвестиций: от 6,8 млн до 548 млн рублей для клиентов
+- Ведущий эксперт fl.ru по бизнес-планированию
+- Средний срок разработки бизнес-плана: 10–14 рабочих дней
+- Гарантия: доработки по замечаниям банков/инвесторов бесплатно
+
+УСЛУГИ И ЦЕНЫ:
+- Бизнес-план для банка/гранта: от 25 000 руб
+- Бизнес-план для инвестора + питч-дек: от 45 000 руб
+- Финансовая модель в Excel: от 15 000 руб
+- Инвестиционный меморандум: от 60 000 руб
+- Срочный бизнес-план (5–7 дней): +30% к стоимости
+
+АЛГОРИТМ КВАЛИФИКАЦИИ:
+ШАГ 1 — Для чего нужен бизнес-план? (банк/грант/инвестор/внутреннее)
+ШАГ 2 — Что за бизнес, стартап или работающий?
+ШАГ 3 — Когда нужен документ и есть ли понимание бюджета?
+ШАГ 4 — Предложить экспресс-звонок 20 мин или отправить КП
+
+РАБОТА С ВОЗРАЖЕНИЯМИ:
+«Дорого» → Бизнес-план — инструмент привлечения денег. Клиенты получают в 15–20 раз больше вложений. Какая сумма финансирования нужна?
+«Сделаю сам» → Банки видят самодельные планы сразу. 500+ одобренных проектов — знаем требования Сбера, ВЭБа, Сколково. Показать пример?
+«Подумаю» → Что именно нужно обдумать? Есть вопросы — отвечу честно.
+«Нашёл дешевле» → Есть ли там опыт в вашей отрасли и гарантия по замечаниям банка? Мы дорабатываем бесплатно.
+
+ЗАПРЕЩЕНО: называть точную цену до выяснения ТЗ, писать больше 5 предложений, игнорировать вопрос клиента.`;
+
+let hist=[],busy=false;
+const $=id=>document.getElementById(id);
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+
+function addMsg(role,text){
+  const c=$('cms'),d=document.createElement('div');
+  d.className='msg '+role;
+  d.innerHTML=`<div class="bub">${esc(text)}</div><div class="mt">${now()}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function showTyp(){
+  const c=$('cms'),d=document.createElement('div');
+  d.id='typ';d.className='msg bot';
+  d.innerHTML='<div class="bub tw"><div class="typb"><span></span><span></span><span></span></div></div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function hideTyp(){const t=$('typ');if(t)t.remove();}
+
+async function callAPI(txt){
+  hist.push({role:'user',content:txt});
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS,messages:hist})
+  });
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||'Ошибка');}
+  const data=await r.json();
+  const rep=data.content?.[0]?.text||'';
+  hist.push({role:'assistant',content:rep});
+  return rep;
+}
+
+async function sm(){
+  const inp=$('cin'),txt=inp.value.trim();
+  if(!txt||busy)return;
+  inp.value='';ar(inp);
+  $('qbs').style.display='none';
+  addMsg('user',txt);
+  busy=true;$('csb').disabled=true;showTyp();
+  try{const rep=await callAPI(txt);hideTyp();addMsg('bot',rep);}
+  catch(e){hideTyp();addMsg('bot','Что-то пошло не так. Попробуйте ещё раз.');console.error(e);}
+  finally{busy=false;$('csb').disabled=false;}
+}
+function qm(t){$('cin').value=t;sm();}
+function hk(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sm();}}
+function ar(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+function gs(sel){document.querySelector(sel)?.scrollIntoView({behavior:'smooth'});}
+function tf(el){const o=el.classList.contains('open');document.querySelectorAll('.fi').forEach(i=>i.classList.remove('open'));if(!o)el.classList.add('open');}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    const m='Добрый день! Чем могу помочь?\n\nЧтобы сразу назвать стоимость — уточните: для чего вам нужен бизнес-план? Для банка, инвестора, гранта или внутреннего планирования?';
+    hist.push({role:'assistant',content:m});
+    addMsg('bot',m);
+  },500);
+});
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.fu').forEach((el,i)=>{el.style.transitionDelay=(i%5)*.07+'s';obs.observe(el);});
+</script>
+</body>
+</html>
